@@ -84,7 +84,7 @@ class UsefulUnusefulInformationWindow:
         """REFERENCE TO PREVIOUS VERSIONS\n\n# Di Luzio et al; "The k0-INRIM software version 2.0: presentation and an analysis vademecum"\nJournal of Radioanalytical and Nuclear Chemistry (2023)\nDOI: 10.1007/s10967-022-08622-5\n\nD'Agostino et al; "Erratum: The k0-INRIM software: A tool to compile uncertainty budgets in neutron activation analysis based on k0-standardisation"\nMeasurement Science and Technology (2020)\nDOI: 10.1088/1361-6501/ab57c8"""
         ])
 
-        version_info = '\n\n'.join(['# version 3.3 (May 2026)\n-> traceability standard information in output\n-> validation check (z-score) on CRM budgets\n-> internal spectra elaborator module\n-> bugfix to coi database (Eu-152 1112)\n-> migration to python version 3.13', '# version 3.2 (Feb 2025)\n-> presets and algorithm for faster peak search\n-> uncertainty contributions of averaged result in output\n-> setting to change default uncertainty\n-> bugfix to detector characterization (spectra list)', '# version 3.1 (Sep 2024)\n-> bugfix to model (efficiency ratio)', '# version 3.0 (Jul 2024)\n-> elaboration with relative method (from rel-INRIM)\n-> elaboration with k0 method (from k0-INRIM)\n-> adoption of updated model with macro-parameters\n-> iterative composition evaluation\n-> combination of measurements from various analysis\n-> result given as sample-per-sample averaged budgets\n-> standalone and protected spreadsheet output files'])
+        version_info = '\n\n'.join(['# version 3.3 (August 2026)\n-> traceability standard information in output\n-> validation check (z-score) on CRM budgets\n-> basic internal spectra elaborator module\n-> bugfix to coi database (Eu-152 1112)\n-> migration to python version 3.13', '# version 3.2 (Feb 2025)\n-> presets and algorithm for faster peak search\n-> uncertainty contributions of averaged result in output\n-> setting to change default uncertainty\n-> bugfix to detector characterization (spectra list)', '# version 3.1 (Sep 2024)\n-> bugfix to model (efficiency ratio)', '# version 3.0 (Jul 2024)\n-> elaboration with relative method (from rel-INRIM)\n-> elaboration with k0 method (from k0-INRIM)\n-> adoption of updated model with macro-parameters\n-> iterative composition evaluation\n-> combination of measurements from various analysis\n-> result given as sample-per-sample averaged budgets\n-> standalone and protected spreadsheet output files'])
 
         self._infodict = {'welcome' : welcome_info, 'references' : reference_info, 'license' : license_info, 'versions' : version_info, 'contacts' : contact_info}
         self.labelwidget = tk.Label(parent, text='')
@@ -9663,7 +9663,7 @@ class IrradiationSampleManagementWindow:
             self.update_irradiation_codes()
             positive_outcome = 'irradiation data confirmed'
             if self.store_data_variable.get():
-                self.ch_data = self.ch_data.append(IS._to_dict(), ignore_index=True)
+                self.ch_data = pd.concat([self.ch_data, pd.DataFrame(IS._to_dict(), index=(0,))], ignore_index=True, copy=False)
                 naaobject._save_facility_database(self.ch_data)
                 self.ch_list = sorted(set(self.ch_data['channel_name']))
                 self.irradiationchannelname_CB.Combobox['values'] = self.ch_list
